@@ -1,0 +1,765 @@
+
+/* =========================================
+   1. CONFIGURACIÓN GENERAL
+========================================= */
+
+:root {
+    --background: #241A25;
+    --wine: #493345;
+    --mauve: #76566D;
+    --pink: #D6B6C5;
+    --ivory: #F6EAF0;
+    --soft-white: #FFF8FC;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Georgia, serif;
+    background-color: var(--background);
+    color: var(--ivory);
+    line-height: 1.7;
+    overflow-x: hidden;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+button {
+    font-family: inherit;
+    cursor: pointer;
+}
+
+/* =========================================
+   2. FONDO Y EFECTOS
+========================================= */
+
+.background-effects {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: -1;
+    overflow: hidden;
+}
+
+.floating-hearts,
+.particles {
+    position: absolute;
+    inset: 0;
+}
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background:
+        radial-gradient(
+            circle at 20% 20%,
+            rgba(118, 86, 109, 0.20),
+            transparent 40%
+        ),
+        radial-gradient(
+            circle at 80% 80%,
+            rgba(73, 51, 69, 0.35),
+            transparent 45%
+        );
+    pointer-events: none;
+    z-index: -2;
+}
+
+/* =========================================
+   3. NAVEGACIÓN
+========================================= */
+
+.site-header {
+    width: 100%;
+    padding: 22px 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    background: rgba(36, 26, 37, 0.85);
+    backdrop-filter: blur(12px);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    border-bottom: 1px solid rgba(214, 182, 197, 0.12);
+}
+
+.logo {
+    font-size: 1.3rem;
+    color: var(--pink);
+    font-weight: bold;
+    white-space: nowrap;
+}
+
+.main-navigation {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+}
+
+.main-navigation a {
+    font-size: 0.9rem;
+    color: var(--ivory);
+    transition: color 0.3s ease;
+}
+
+.main-navigation a:hover {
+    color: var(--pink);
+}
+
+/* =========================================
+   4. SECCIONES GENERALES
+========================================= */
+
+.section {
+    min-height: 80vh;
+    padding: 110px 10%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    position: relative;
+}
+
+.eyebrow {
+    color: var(--pink);
+    font-size: 0.85rem;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    margin-bottom: 20px;
+}
+
+.section-heading {
+    max-width: 750px;
+    margin: 0 auto 60px;
+}
+
+.section-heading h2 {
+    font-size: clamp(2rem, 5vw, 3.4rem);
+    color: var(--soft-white);
+    margin-bottom: 20px;
+    font-weight: normal;
+}
+
+.section-heading > p:last-child {
+    color: #D6C4D0;
+    font-size: 1.05rem;
+}
+
+/* =========================================
+   5. PORTADA PRINCIPAL
+========================================= */
+
+.hero {
+    min-height: 95vh;
+    background:
+        linear-gradient(
+            135deg,
+            rgba(36, 26, 37, 0.65),
+            rgba(73, 51, 69, 0.75)
+        );
+    overflow: hidden;
+}
+
+.hero-content {
+    max-width: 850px;
+    position: relative;
+    z-index: 2;
+}
+
+.hero h1 {
+    font-size: clamp(3rem, 8vw, 6rem);
+    line-height: 1.15;
+    margin-bottom: 25px;
+    color: var(--soft-white);
+    font-weight: normal;
+}
+
+.hero h1 span {
+    color: var(--pink);
+}
+
+.hero-description {
+    max-width: 600px;
+    margin: 0 auto 40px;
+    color: #E4D5DE;
+    font-size: 1.2rem;
+}
+
+.primary-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 15px;
+    padding: 15px 32px;
+    background: var(--pink);
+    color: var(--background);
+    border-radius: 50px;
+    font-size: 1rem;
+    transition: all 0.3s ease;
+}
+
+.primary-button:hover {
+    background: var(--soft-white);
+    transform: translateY(-4px);
+    box-shadow: 0 10px 30px rgba(214, 182, 197, 0.2);
+}
+
+.hero-decoration {
+    position: absolute;
+    right: 12%;
+    bottom: 12%;
+    color: rgba(214, 182, 197, 0.12);
+    font-size: 12rem;
+}
+
+/* =========================================
+   6. GALERÍA DE FOTOGRAFÍAS
+========================================= */
+
+.memories-section {
+    background: linear-gradient(
+        180deg,
+        var(--background),
+        #302330
+    );
+}
+
+.photo-gallery {
+    width: 100%;
+    max-width: 1100px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 28px;
+}
+
+.memory-card {
+    background: rgba(118, 86, 109, 0.18);
+    border: 1px solid rgba(214, 182, 197, 0.18);
+    border-radius: 20px;
+    overflow: hidden;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.memory-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+}
+
+.photo-placeholder {
+    min-height: 260px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(
+        145deg,
+        #76566D,
+        #493345
+    );
+    color: var(--pink);
+    font-size: 4rem;
+}
+
+.memory-text {
+    padding: 25px 20px;
+}
+
+.memory-text h3 {
+    color: var(--pink);
+    font-size: 1.2rem;
+    margin-bottom: 10px;
+    font-weight: normal;
+}
+
+.memory-text p {
+    color: #D6C4D0;
+    font-size: 0.95rem;
+}
+
+/* =========================================
+   7. LÍNEA DEL TIEMPO
+========================================= */
+
+.timeline-section {
+    background: #302330;
+}
+
+.timeline {
+    max-width: 700px;
+    width: 100%;
+    text-align: left;
+    border-left: 2px solid var(--mauve);
+    padding-left: 35px;
+}
+
+.timeline-item {
+    position: relative;
+    margin-bottom: 55px;
+}
+
+.timeline-item::before {
+    content: "";
+    position: absolute;
+    left: -43px;
+    top: 8px;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: var(--pink);
+    box-shadow: 0 0 15px rgba(214, 182, 197, 0.4);
+}
+
+.timeline-date {
+    color: var(--pink);
+    font-size: 0.85rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+.timeline-item h3 {
+    color: var(--soft-white);
+    margin: 10px 0;
+    font-size: 1.5rem;
+    font-weight: normal;
+}
+
+.timeline-item p {
+    color: #D6C4D0;
+}
+
+/* =========================================
+   8. CARTA DE AMOR
+========================================= */
+
+.letter-section {
+    background: linear-gradient(
+        180deg,
+        #302330,
+        var(--background)
+    );
+}
+
+.letter-container {
+    width: 100%;
+    max-width: 650px;
+}
+
+.letter-envelope {
+    background: linear-gradient(
+        145deg,
+        #76566D,
+        #493345
+    );
+    padding: 55px 30px;
+    border: 1px solid rgba(214, 182, 197, 0.3);
+    border-radius: 20px;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.2);
+}
+
+.letter-icon {
+    font-size: 3rem;
+}
+
+.letter-envelope h3 {
+    color: var(--soft-white);
+    margin: 20px 0 10px;
+    font-size: 1.7rem;
+    font-weight: normal;
+}
+
+.letter-envelope p {
+    color: #E4D5DE;
+    margin-bottom: 25px;
+}
+
+.letter-button {
+    padding: 13px 28px;
+    border: 1px solid var(--pink);
+    border-radius: 50px;
+    background: transparent;
+    color: var(--ivory);
+    transition: all 0.3s ease;
+}
+
+.letter-button:hover {
+    background: var(--pink);
+    color: var(--background);
+}
+
+.letter-content {
+    margin-top: 25px;
+    padding: 40px;
+    background: var(--ivory);
+    color: var(--background);
+    border-radius: 15px;
+    text-align: left;
+    line-height: 2;
+    animation: appear 0.6s ease;
+}
+
+.letter-content h3 {
+    margin-bottom: 20px;
+}
+
+.letter-content p {
+    margin-bottom: 18px;
+}
+
+.letter-signature {
+    color: #76566D;
+    font-style: italic;
+}
+
+/* =========================================
+   9. MÚSICA
+========================================= */
+
+.music-section {
+    background: #302330;
+}
+
+.music-card {
+    width: 100%;
+    max-width: 500px;
+    padding: 40px 30px;
+    border: 1px solid rgba(214, 182, 197, 0.2);
+    border-radius: 25px;
+    background: rgba(118, 86, 109, 0.15);
+}
+
+.music-cover {
+    width: 180px;
+    height: 180px;
+    margin: 0 auto 25px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 20px;
+    background: linear-gradient(
+        145deg,
+        #D6B6C5,
+        #76566D
+    );
+    color: var(--background);
+    font-size: 5rem;
+}
+
+.music-card h3 {
+    color: var(--soft-white);
+    font-size: 1.5rem;
+    font-weight: normal;
+    margin-bottom: 10px;
+}
+
+.music-card > p {
+    color: #D6C4D0;
+    margin-bottom: 25px;
+}
+
+.spotify-container {
+    margin: 20px 0;
+    padding: 20px;
+    border-radius: 15px;
+    background: rgba(36, 26, 37, 0.5);
+    color: #D6C4D0;
+}
+
+.spotify-link {
+    display: inline-block;
+    margin-top: 15px;
+    color: var(--pink);
+    text-decoration: underline;
+}
+
+/* =========================================
+   10. CIERRE
+========================================= */
+
+.final-section {
+    min-height: 90vh;
+    background:
+        radial-gradient(
+            ellipse at center,
+            #493345,
+            var(--background) 70%
+        );
+}
+
+.final-content {
+    max-width: 750px;
+}
+
+.final-content h2 {
+    color: var(--soft-white);
+    font-size: clamp(2.2rem, 6vw, 4rem);
+    font-weight: normal;
+    margin-bottom: 25px;
+}
+
+.final-content > p {
+    color: #E4D5DE;
+    font-size: 1.1rem;
+}
+
+.final-heart {
+    color: var(--pink);
+    font-size: 4rem;
+    margin: 30px 0;
+    animation: heartbeat 2s infinite;
+}
+
+.final-message {
+    font-style: italic;
+}
+
+/* =========================================
+   11. PIE DE PÁGINA
+========================================= */
+
+.site-footer {
+    padding: 25px;
+    background: #1B141C;
+    color: var(--pink);
+    text-align: center;
+    font-size: 0.9rem;
+}
+
+/* =========================================
+   12. ANIMACIONES
+========================================= */
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes heartbeat {
+    0%, 100% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.15);
+    }
+}
+
+/* =========================================
+   13. DISEÑO PARA CELULARES
+========================================= */
+
+@media (max-width: 768px) {
+
+    .site-header {
+        flex-direction: column;
+        padding: 18px 5%;
+    }
+
+    .main-navigation {
+        width: 100%;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 12px 18px;
+    }
+
+    .main-navigation a {
+        font-size: 0.8rem;
+    }
+
+    .section {
+        padding: 85px 7%;
+    }
+
+    .hero {
+        min-height: 85vh;
+    }
+
+    .hero-decoration {
+        right: 5%;
+        bottom: 5%;
+        font-size: 7rem;
+    }
+
+    .photo-gallery {
+        grid-template-columns: 1fr;
+        max-width: 450px;
+    }
+
+    .photo-placeholder {
+        min-height: 230px;
+    }
+
+    .letter-content {
+        padding: 25px;
+    }
+
+    .music-card {
+        padding: 30px 20px;
+    }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+
+}
+
+/* Corazones flotantes */
+.floating-hearts {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.floating-heart {
+  position: absolute;
+  bottom: -30px;
+  color: #D6B6C5;
+  font-size: 17px;
+  opacity: 0;
+  animation: floatHeart 14s linear infinite;
+  text-shadow: 0 0 10px rgba(214, 182, 197, 0.7);
+}
+
+@keyframes floatHeart {
+  0% {
+    transform: translateY(0) rotate(0deg);
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.7;
+  }
+  85% {
+    opacity: 0.7;
+  }
+  100% {
+    transform: translateY(-110vh) rotate(25deg);
+    opacity: 0;
+  }
+}
+
+/* Partículas luminosas */
+.particle {
+  position: absolute;
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: #F6EAF0;
+  box-shadow: 0 0 8px #D6B6C5;
+  animation: sparkle 4s ease-in-out infinite alternate;
+}
+
+@keyframes sparkle {
+  from {
+    opacity: 0.2;
+    transform: scale(0.7);
+  }
+  to {
+    opacity: 0.9;
+    transform: scale(1.5);
+  }
+}
+
+/* Aparición suave de elementos */
+.reveal {
+  opacity: 0;
+  transform: translateY(25px);
+  transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .floating-heart,
+  .particle {
+    animation: none;
+  }
+
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
+/* GALERÍA DE 31 FOTOGRAFÍAS */
+
+.photo-gallery {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 22px;
+    width: 100%;
+    margin-top: 35px;
+}
+
+.memory-card {
+    overflow: hidden;
+    border-radius: 18px;
+    background: rgba(255, 255, 255, 0.06);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.25);
+    transition: transform 0.3s ease;
+}
+
+.memory-card:hover {
+    transform: translateY(-5px);
+}
+
+.memory-photo {
+    display: block;
+    width: 100%;
+    height: 260px;
+    object-fit: contain;
+    background: #241A25;
+    border-radius: 18px;
+}
+
+/* Adaptación para celulares */
+
+@media (max-width: 768px) {
+    .photo-gallery {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+    }
+
+    .memory-photo {
+        height: 190px;
+    }
+}
+
+@media (max-width: 420px) {
+    .photo-gallery {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .memory-photo {
+        height: 160px;
+    }
+}
