@@ -15,7 +15,35 @@
     <script src="js/script.js" defer></script>
 </head>
 
-<body>
+<body class="password-locked">
+
+    <!-- Pantalla de contraseña -->
+    <div class="password-screen" id="password-screen" role="dialog" aria-modal="true" aria-labelledby="password-title">
+        <div class="password-card">
+            <p class="password-heart" aria-hidden="true">♥</p>
+            <p class="eyebrow">Un regalo privado</p>
+            <h1 id="password-title">Nuestra historia</h1>
+            <p class="password-description">Esta historia está protegida. Introduce la contraseña para continuar.</p>
+
+            <form class="password-form" id="password-form" autocomplete="off">
+                <label for="password-input">Contraseña</label>
+                <input
+                    type="password"
+                    id="password-input"
+                    name="password"
+                    placeholder="Escribe la contraseña"
+                    autocomplete="off"
+                    required
+                >
+                <p class="password-error" id="password-error" role="alert" hidden>
+                    Contraseña incorrecta. Inténtalo otra vez.
+                </p>
+                <button type="submit" class="password-button">
+                    Entrar a nuestra historia <span>♡</span>
+                </button>
+            </form>
+        </div>
+    </div>
 
     <!-- Decoración de fondo -->
     <div class="background-effects" aria-hidden="true">
