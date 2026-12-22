@@ -1,5 +1,38 @@
 
 document.addEventListener("DOMContentLoaded", () => {
+  // Pantalla de contraseña
+  const passwordScreen = document.getElementById("password-screen");
+  const passwordForm = document.getElementById("password-form");
+  const passwordInput = document.getElementById("password-input");
+  const passwordError = document.getElementById("password-error");
+  const passwordCard = document.querySelector(".password-card");
+  const correctPassword = "140511";
+  const unlockedKey = "nuestra-historia-unlocked";
+
+  if (passwordScreen && passwordForm && passwordInput && passwordError && passwordCard) {
+    if (sessionStorage.getItem(unlockedKey) === "true") {
+      document.body.classList.remove("password-locked");
+      passwordScreen.hidden = true;
+    }
+
+    passwordForm.addEventListener("submit", (event) => {
+      event.preventDefault();
+
+      if (passwordInput.value === correctPassword) {
+        sessionStorage.setItem(unlockedKey, "true");
+        passwordScreen.hidden = true;
+        document.body.classList.remove("password-locked");
+        passwordInput.value = "";
+      } else {
+        passwordError.hidden = false;
+        passwordCard.classList.remove("is-wrong");
+        void passwordCard.offsetWidth;
+        passwordCard.classList.add("is-wrong");
+        passwordInput.select();
+      }
+    });
+  }
+
   // 1. Abrir y cerrar la carta
   const openLetterButton = document.getElementById("open-letter");
   const letterContent = document.getElementById("letter-content");
