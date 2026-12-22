@@ -38,6 +38,122 @@ button {
 }
 
 /* =========================================
+   PANTALLA DE CONTRASEÑA
+========================================= */
+
+.password-screen {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    display: grid;
+    place-items: center;
+    padding: 24px;
+    background:
+        radial-gradient(circle at 20% 20%, rgba(214, 182, 197, 0.16), transparent 35%),
+        radial-gradient(circle at 80% 80%, rgba(118, 86, 109, 0.28), transparent 40%),
+        var(--background);
+}
+
+.password-screen[hidden] {
+    display: none;
+}
+
+.password-card {
+    width: min(440px, 100%);
+    padding: 42px 34px;
+    text-align: center;
+    border: 1px solid rgba(214, 182, 197, 0.22);
+    border-radius: 24px;
+    background: rgba(73, 51, 69, 0.72);
+    box-shadow: 0 24px 70px rgba(0, 0, 0, 0.32);
+    backdrop-filter: blur(14px);
+}
+
+.password-heart {
+    color: var(--pink);
+    font-size: 2.2rem;
+    line-height: 1;
+    margin-bottom: 18px;
+}
+
+.password-card h1 {
+    color: var(--soft-white);
+    font-size: clamp(2rem, 8vw, 3rem);
+    font-weight: normal;
+    margin-bottom: 14px;
+}
+
+.password-description {
+    color: #D6C4D0;
+    margin-bottom: 26px;
+}
+
+.password-form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    text-align: left;
+}
+
+.password-form label {
+    color: var(--pink);
+    font-size: 0.9rem;
+}
+
+.password-form input {
+    width: 100%;
+    min-height: 52px;
+    padding: 12px 16px;
+    color: var(--soft-white);
+    background: rgba(36, 26, 37, 0.82);
+    border: 1px solid rgba(214, 182, 197, 0.32);
+    border-radius: 12px;
+    font: inherit;
+    outline: none;
+}
+
+.password-form input:focus {
+    border-color: var(--pink);
+    box-shadow: 0 0 0 3px rgba(214, 182, 197, 0.12);
+}
+
+.password-error {
+    color: #F5C5C5;
+    font-size: 0.88rem;
+}
+
+.password-button {
+    width: 100%;
+    min-height: 52px;
+    margin-top: 6px;
+    border: none;
+    border-radius: 999px;
+    background: var(--pink);
+    color: var(--background);
+    font-weight: bold;
+}
+
+.password-button:hover {
+    background: var(--ivory);
+}
+
+.password-card.is-wrong {
+    animation: password-shake 0.35s ease;
+}
+
+@keyframes password-shake {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-7px); }
+    75% { transform: translateX(7px); }
+}
+
+.password-locked .site-header,
+.password-locked main,
+.password-locked .site-footer {
+    display: none;
+}
+
+/* =========================================
    2. FONDO Y EFECTOS
 ========================================= */
 
